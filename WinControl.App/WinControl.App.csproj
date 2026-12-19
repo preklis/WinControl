@@ -7,7 +7,14 @@
     <RootNamespace>WinControl.App</RootNamespace>
     <AssemblyName>WinControl</AssemblyName>
     <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- WPF Fluent theme (Application.ThemeMode) is marked experimental in .NET 10. -->
+    <NoWarn>$(NoWarn);WPF0001</NoWarn>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
   </PropertyGroup>
+
+  <ItemGroup>
+    <Using Include="System.IO" />
+  </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\WinControl.Core\WinControl.Core.csproj" />

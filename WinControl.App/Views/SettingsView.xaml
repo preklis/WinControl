@@ -1,0 +1,49 @@
+<UserControl x:Class="WinControl.App.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel MaxWidth="760" HorizontalAlignment="Left">
+            <TextBlock Text="Settings" Style="{StaticResource PageTitle}" Margin="0,0,0,16" />
+
+            <Border Style="{StaticResource Card}" Margin="0,0,0,12">
+                <DockPanel>
+                    <ComboBox DockPanel.Dock="Right" Width="160" ItemsSource="{Binding Themes}" SelectedItem="{Binding SelectedTheme}" />
+                    <StackPanel>
+                        <TextBlock Text="Theme" FontWeight="SemiBold" />
+                        <TextBlock Text="Light, dark, or follow the Windows app theme." Style="{StaticResource Subtle}" />
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}" Margin="0,0,0,12">
+                <StackPanel>
+                    <DockPanel>
+                        <CheckBox DockPanel.Dock="Right" IsChecked="{Binding ReadOnlyMode}" VerticalAlignment="Center" />
+                        <StackPanel>
+                            <TextBlock Text="Read-only mode" FontWeight="SemiBold" />
+                            <TextBlock Style="{StaticResource Subtle}"
+                                       Text="When on, every modification is refused. Always on at startup." />
+                        </StackPanel>
+                    </DockPanel>
+                    <TextBlock Style="{StaticResource Subtle}" Margin="0,8,0,0"
+                               Visibility="{Binding AnyModuleSupportsChanges, Converter={StaticResource InverseBoolToVisibility}}"
+                               Text="No module implements modification operations yet, so this setting currently has no effect." />
+                    <TextBlock Style="{StaticResource Subtle}" Margin="0,4,0,0"
+                               Visibility="{Binding IsElevated, Converter={StaticResource InverseBoolToVisibility}}"
+                               Text="WinControl is not running as administrator. Inspection works fully; most modifications will require elevation." />
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <DockPanel>
+                    <Button DockPanel.Dock="Right" Content="Open folder" Command="{Binding OpenDataFolderCommand}" VerticalAlignment="Center" />
+                    <StackPanel>
+                        <TextBlock Text="Data" FontWeight="SemiBold" />
+                        <TextBlock Style="{StaticResource Subtle}" Text="{Binding DatabasePath, StringFormat='Database: {0}'}" />
+                        <TextBlock Style="{StaticResource Subtle}" Text="Logs are stored in the logs subfolder." />
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

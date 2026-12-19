@@ -1,9 +1,26 @@
 ﻿<Application x:Class="WinControl.App.App"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:local="clr-namespace:WinControl.App"
-             StartupUri="MainWindow.xaml">
+             xmlns:conv="clr-namespace:WinControl.App.Converters"
+             ShutdownMode="OnMainWindowClose">
     <Application.Resources>
-         
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <!-- Swapped at runtime by ThemeService. -->
+                <ResourceDictionary Source="/WinControl;component/Themes/Palette.Dark.xaml" />
+                <ResourceDictionary Source="/WinControl;component/Themes/Styles.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <conv:BoolToVisibilityConverter x:Key="BoolToVisibility" />
+            <conv:BoolToVisibilityConverter x:Key="InverseBoolToVisibility" Invert="True" />
+            <conv:NullToVisibilityConverter x:Key="NullToCollapsed" />
+            <conv:NullToVisibilityConverter x:Key="NullToVisible" Invert="True" />
+            <conv:StateToBrushConverter x:Key="StateToBrush" />
+            <conv:RiskToBrushConverter x:Key="RiskToBrush" />
+            <conv:ScanStatusToBrushConverter x:Key="ScanStatusToBrush" />
+            <conv:ImplementationStatusToBrushConverter x:Key="ImplStatusToBrush" />
+            <conv:BytesConverter x:Key="Bytes" />
+            <conv:LocalTimeConverter x:Key="LocalTime" />
+        </ResourceDictionary>
     </Application.Resources>
 </Application>

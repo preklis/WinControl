@@ -1,0 +1,36 @@
+<UserControl x:Class="WinControl.App.Views.BackupsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <DockPanel>
+        <StackPanel DockPanel.Dock="Top" Margin="0,0,0,12">
+            <TextBlock Text="Backups" Style="{StaticResource PageTitle}" />
+            <TextBlock Style="{StaticResource Subtle}" Text="The original configuration of every component is saved here before WinControl changes it. Restore is offered only by modules that implement it." />
+        </StackPanel>
+        <TextBlock DockPanel.Dock="Top" Text="{Binding Status}" Margin="0,0,0,8" Visibility="{Binding Status, Converter={StaticResource NullToCollapsed}}" />
+        <Grid>
+            <Border Style="{StaticResource Card}" VerticalAlignment="Top" Visibility="{Binding Backups.Count, Converter={StaticResource NullToVisible}}">
+                <TextBlock Style="{StaticResource Subtle}" Text="No backups yet. Backups are created automatically before the first modification." />
+            </Border>
+            <DataGrid x:Name="Grid" ItemsSource="{Binding Backups}" AutoGenerateColumns="False" IsReadOnly="True" HeadersVisibility="Column" GridLinesVisibility="None"
+                      Visibility="{Binding Backups.Count, Converter={StaticResource NullToCollapsed}}">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="#" Binding="{Binding Id}" Width="50" />
+                    <DataGridTextColumn Header="Created" Binding="{Binding CreatedAt, Converter={StaticResource LocalTime}}" Width="140" />
+                    <DataGridTextColumn Header="Module" Binding="{Binding ModuleId}" Width="100" />
+                    <DataGridTextColumn Header="Component" Binding="{Binding ComponentKey}" Width="*" />
+                    <DataGridTextColumn Header="Description" Binding="{Binding Description}" Width="2*" />
+                    <DataGridCheckBoxColumn Header="Restored" Binding="{Binding Restored}" Width="80" />
+                    <DataGridTemplateColumn Header="" Width="100">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Button Content="Restore…" Padding="8,2"
+                                        Command="{Binding DataContext.RestoreCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                        CommandParameter="{Binding}" />
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Grid>
+    </DockPanel>
+</UserControl>
