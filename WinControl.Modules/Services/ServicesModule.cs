@@ -3,7 +3,7 @@ using WinControl.Core.Models;
 
 namespace WinControl.Modules.Services;
 
-/// <summary>Windows Services Manager: Win32 services, per-user services and driver services (e.g. Ndu).</summary>
+/// <summary>Windows Services Manager: Win32 services, per-user services and driver services.</summary>
 public sealed class ServicesModule(ServiceDiscoveryProvider discovery, ServiceManagementProvider management) : IManagementModule
 {
     public const string ModuleId = "services";
@@ -14,7 +14,7 @@ public sealed class ServicesModule(ServiceDiscoveryProvider discovery, ServiceMa
         ModuleId,
         "Services & Driver Services",
         "System",
-        "Every service registered with the Service Control Manager, including kernel and file system driver services (such as Ndu), per-user service templates and instances.",
+        "Every service registered with the Service Control Manager, including kernel and file system driver services, per-user service templates and instances.",
         "\uE912",
         [
             @"Registry: HKLM\SYSTEM\CurrentControlSet\Services (configuration)",

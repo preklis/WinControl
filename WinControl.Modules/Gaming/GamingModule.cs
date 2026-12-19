@@ -22,7 +22,7 @@ public sealed class GamingModule(GamingDiscoveryProvider discovery, GamingManage
         "Performance",
         "Settings that affect game performance, compared to a game profile. Every change is previewed, backed up first and can be reverted.",
         "\uE7FC",
-        ["Power plans (powrprof)", "Registry (Game Mode, Game Bar, GPU scheduling)", "SystemParametersInfo (mouse)", "Service Control Manager (Ndu)"],
+        ["Power plans (powrprof)", "Registry (Game Mode, Game Bar, GPU scheduling)", "SystemParametersInfo (mouse)", "Service Control Manager"],
         [
             new("inventory", "Inventory", "Read each setting's current value and compare it to the game profile.",
                 ImplementationStatus.Implemented, RequiresElevation: false, MayRequireRestart: false, Reversible: true, Compat) { IsReadOnly = true },

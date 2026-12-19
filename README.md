@@ -2,7 +2,7 @@
 
 Performance and system control for Windows 10 and 11.
 
-WinControl shows live load on your PC (CPU, memory, GPU, non-paged pool), compares the settings that affect games to a game profile, and lets you change them, plus Windows services and driver services such as **Ndu**. Every change is previewed, backed up first, verified after it's applied, written to the change history, and can be reverted. Everything shown is read from Windows; nothing is hardcoded, and the app shows which operations are implemented.
+WinControl shows live load on your PC (CPU, memory, GPU, non-paged pool), compares the settings that affect games to a game profile, and lets you change them, plus Windows services and driver services. Every change is previewed, backed up first, verified after it's applied, written to the change history, and can be reverted. Everything shown is read from Windows; nothing is hardcoded, and the app shows which operations are implemented.
 
 > **Status: early development (0.2).** Gaming and Services & Driver Services can change the system. The other modules on the roadmap appear in the app as "Not implemented".
 
@@ -27,7 +27,7 @@ Live readings come from `GetSystemTimes` (CPU), `GlobalMemoryStatusEx` (memory),
 
 ## Services & Driver Services
 
-Lists every entry registered with the Service Control Manager: Win32 services, per-user service templates and instances, and kernel/file-system driver services such as Ndu.
+Lists every entry registered with the Service Control Manager: Win32 services, per-user service templates and instances, and kernel/file-system driver services.
 
 | Operation | Status | Admin | Notes |
 |---|---|---|---|

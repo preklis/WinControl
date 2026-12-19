@@ -10,7 +10,7 @@ namespace WinControl.Modules.Services;
 
 /// <summary>
 /// Inventories every service and driver service registered with the Service Control Manager.
-/// Configuration comes from the registry (authoritative, includes drivers such as Ndu);
+/// Configuration comes from the registry (authoritative, includes driver services);
 /// runtime state comes from the SCM; process ids from Win32_Service.
 /// Strictly read-only.
 /// </summary>

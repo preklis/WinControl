@@ -67,7 +67,7 @@ public sealed class TelemetryViewModel : ObservableObject
     public MetricViewModel Cpu { get; } = new("CPU", "Total processor use, as in Task Manager.");
     public MetricViewModel Memory { get; } = new("Memory", "Physical memory in use.");
     public MetricViewModel Gpu { get; } = new("GPU", "Busiest GPU engine, as in Task Manager.");
-    public MetricViewModel NonPagedPool { get; } = new("Non-paged pool", "Kernel memory that can't be paged out. Drivers such as Ndu allocate from it; steady growth over hours is worth investigating.");
+    public MetricViewModel NonPagedPool { get; } = new("Non-paged pool", "Kernel memory that can't be paged out. Drivers allocate from it; steady growth over hours is worth investigating.");
 
     public IReadOnlyList<MetricViewModel> All => [Cpu, Memory, Gpu, NonPagedPool];
 

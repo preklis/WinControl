@@ -35,7 +35,7 @@ public sealed class ChangeRunner(IDiscoveryEngine engine, ILogger<ChangeRunner> 
             }
         }
 
-        // Re-read what changed, including related modules (e.g. Ndu appears in Services too).
+        // Rescan the module and any module the changed components link to.
         var modules = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { module.Descriptor.Id };
         foreach (var p in previews)
             foreach (var d in p.Component.Dependencies)

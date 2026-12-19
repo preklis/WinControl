@@ -39,7 +39,7 @@ public abstract class PerformanceTweak
     /// <summary>Where the value lives, shown in the details.</summary>
     public abstract string Source { get; }
 
-    /// <summary>A related component in another module (e.g. the Ndu service).</summary>
+    /// <summary>A related component in another module.</summary>
     public virtual (string ModuleId, string Key)? Related => null;
 
     public abstract TweakReading Read();
