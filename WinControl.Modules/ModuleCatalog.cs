@@ -15,6 +15,9 @@ public static class ModuleCatalog
     public static IReadOnlyList<Type> ProviderTypes { get; } =
         Find(typeof(IDiscoveryProvider)).Concat(Find(typeof(IManagementProvider))).Distinct().ToList();
 
+    /// <summary>Other shared module services (e.g. the gaming setting list).</summary>
+    public static IReadOnlyList<Type> SupportTypes { get; } = [typeof(Gaming.GamingTweaks)];
+
     private static List<Type> Find(Type contract) =>
         typeof(ModuleCatalog).Assembly.GetTypes()
             .Where(t => t is { IsClass: true, IsAbstract: false } && contract.IsAssignableFrom(t))
