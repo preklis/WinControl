@@ -41,6 +41,18 @@ Protection is based on evidence: `LaunchProtected` (protected/antimalware servic
 
 Compatibility: Windows 10 1507+ and Windows 11, x64.
 
+## Download
+
+Get `WinControl.exe` from [Releases](https://github.com/preklis/WinControl/releases). It's a single self-contained file: no installer, and no .NET needed. Double-click it to run. It runs as a normal user, and inspection needs no administrator rights.
+
+The exe isn't code-signed yet, so Windows SmartScreen may warn you the first time. Choose **More info → Run anyway**. Each release lists the SHA-256 checksum so you can verify the file.
+
+To build the exe yourself:
+
+```powershell
+dotnet publish WinControl.App -p:PublishProfile=win-x64-singlefile   # → publish\win-x64\WinControl.exe
+```
+
 ## Requirements
 
 - Windows 10 or 11, x64

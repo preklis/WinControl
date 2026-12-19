@@ -10,6 +10,8 @@
     <!-- The repository uses SHA-256 object format, which SourceLink does not understand yet. -->
     <EnableSourceLink>false</EnableSourceLink>
     <EnableSourceControlManagerQueries>false</EnableSourceControlManagerQueries>
+    <!-- Release builds ship a single exe; no loose .pdb files. -->
+    <DebugType Condition="'$(Configuration)' == 'Release'">none</DebugType>
     <Company>WinControl</Company>
     <Product>WinControl</Product>
     <Version>0.1.0</Version>
