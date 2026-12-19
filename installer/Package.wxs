@@ -1,0 +1,60 @@
+<!--
+  Per-machine install to Program Files\WinControl with a Start menu shortcut and an Apps & features entry.
+  Upgrades replace older versions in place. Uninstall removes the program; the database, backups and logs in
+  %LOCALAPPDATA%\WinControl stay so that saved values can still be restored after a reinstall.
+-->
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
+     xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
+  <Package Name="WinControl"
+           Manufacturer="preklis"
+           Version="$(Version)"
+           UpgradeCode="7C1E5B0A-3F7D-4D59-9C2B-6A0E4F1D2B83"
+           Scope="perMachine"
+           Compressed="yes">
+
+    <MajorUpgrade DowngradeErrorMessage="A newer version of WinControl is already installed." />
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
+
+    <!-- Windows 10 1809 (build 17763) or later, 64-bit. -->
+    <Launch Condition="Installed OR VersionNT64" Message="WinControl requires 64-bit Windows 10 or Windows 11." />
+
+    <Icon Id="WinControl.ico" SourceFile="$(Assets)\WinControl.ico" />
+    <Property Id="ARPPRODUCTICON" Value="WinControl.ico" />
+    <Property Id="ARPURLINFOABOUT" Value="https://github.com/preklis/WinControl" />
+    <Property Id="ARPHELPLINK" Value="https://github.com/preklis/WinControl/issues" />
+
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="INSTALLFOLDER" Name="WinControl" />
+    </StandardDirectory>
+
+    <Feature Id="Main" Title="WinControl" Level="1">
+      <Files Include="$(PublishDir)**" Directory="INSTALLFOLDER" />
+      <ComponentRef Id="StartMenuShortcut" />
+    </Feature>
+
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Component Id="StartMenuShortcut" Guid="3E9B6C2D-8A41-4F0E-B7D5-1C2A9E6F4B07">
+        <Shortcut Id="WinControlShortcut"
+                  Name="WinControl"
+                  Description="Performance and system control"
+                  Target="[INSTALLFOLDER]WinControl.exe"
+                  WorkingDirectory="INSTALLFOLDER"
+                  Icon="WinControl.ico" />
+        <RegistryValue Root="HKLM" Key="Software\WinControl" Name="InstallFolder" Type="string" Value="[INSTALLFOLDER]" KeyPath="yes" />
+      </Component>
+    </StandardDirectory>
+
+    <!-- Licence page, install, and an option to start WinControl at the end. -->
+    <WixVariable Id="WixUILicenseRtf" Value="$(sys.SOURCEFILEDIR)License.rtf" />
+    <WixVariable Id="WixUIBannerBmp" Value="$(sys.SOURCEFILEDIR)banner.bmp" />
+    <WixVariable Id="WixUIDialogBmp" Value="$(sys.SOURCEFILEDIR)dialog.bmp" />
+    <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOXTEXT" Value="Start WinControl" />
+    <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOX" Value="1" />
+    <ui:WixUI Id="WixUI_Minimal" />
+    <UI>
+      <Publish Dialog="ExitDialog" Control="Finish" Event="DoAction" Value="LaunchWinControl"
+               Condition="WIXUI_EXITDIALOGOPTIONALCHECKBOX = 1 and NOT Installed" />
+    </UI>
+    <CustomAction Id="LaunchWinControl" Directory="INSTALLFOLDER" ExeCommand="&quot;[INSTALLFOLDER]WinControl.exe&quot;" Return="asyncNoWait" Impersonate="yes" />
+  </Package>
+</Wix>

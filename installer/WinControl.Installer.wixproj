@@ -1,0 +1,19 @@
+<!--
+  MSI for WinControl, built with WiX Toolset 5 (MS-RL).
+  Run installer\build.ps1: it publishes the app to publish\app and then builds this project.
+-->
+<Project Sdk="WixToolset.Sdk/5.0.2">
+  <PropertyGroup>
+    <OutputName>WinControl-$(Version)-x64</OutputName>
+    <Platform>x64</Platform>
+    <InstallerPlatform>x64</InstallerPlatform>
+    <PublishDir Condition="'$(PublishDir)' == ''">$(MSBuildThisFileDirectory)..\publish\app\</PublishDir>
+    <DefineConstants>Version=$(Version);PublishDir=$(PublishDir);Assets=$(MSBuildThisFileDirectory)..\WinControl.App\Assets</DefineConstants>
+    <OutputPath>$(MSBuildThisFileDirectory)..\publish\installer\</OutputPath>
+    <!-- ICE38/43/57 assume the Start menu folder is per-user; in this per-machine package it is the all-users Start menu. -->
+    <SuppressIces>ICE38;ICE43;ICE57</SuppressIces>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="WixToolset.UI.wixext" Version="5.0.2" />
+  </ItemGroup>
+</Project>

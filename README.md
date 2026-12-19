@@ -1,39 +1,47 @@
 # WinControl
 
-Control every feature on Windows using WinControl.
+Performance and system control for Windows 10 and 11.
 
-WinControl is a Windows 10/11 system control center. It discovers, inventories, monitors and (eventually) manages the configurable components of the operating system. Discovery comes first. Every module reads real data from Windows, nothing is hardcoded, and the app reports exactly which operations are implemented.
+WinControl shows live load on your PC (CPU, memory, GPU, non-paged pool), compares the settings that affect games to a game profile, and lets you change them, plus Windows services and driver services such as **Ndu**. Every change is previewed, backed up first, verified after it's applied, written to the change history, and can be reverted. Everything shown is read from Windows; nothing is hardcoded, and the app shows which operations are implemented.
 
-> **Status: early development.** The architecture, database, discovery engine, UI shell and the first module (Services & Driver Services, read-only) are implemented. **No module can modify the system yet.** All other modules are planned and appear in the app as "Not implemented".
+> **Status: early development (0.2).** Gaming and Services & Driver Services can change the system. The other modules on the roadmap appear in the app as "Not implemented".
 
-## Implemented
+WinControl asks for administrator rights when it opens, because most of these settings live in machine-wide configuration.
 
-| Area | State |
-|---|---|
-| Solution, architecture, DI, MVVM, structured logging | Done |
-| SQLite persistence (scan snapshots, change history, backups) with migrations | Done |
-| Discovery engine (background, parallel, per-module failure isolation) | Done |
-| System profile (edition, build, Windows 10/11, architecture, CPU, RAM, GPU, firmware, Secure Boot, elevation) | Done |
-| UI shell: dashboard, module pages, global search, history, backups, operations matrix, settings, light/dark theme | Done |
-| Safety framework: read-only mode (on by default), protection, elevation and implementation checks | Done (no operations use it yet) |
-| **Services & Driver Services**: discovery | Done |
-| Services & Driver Services: start/stop/start-type changes | Planned |
+## Gaming
 
-### Services & Driver Services module
+Each setting is read from Windows and shown next to its game-profile value, what it does, what you give up, and whether it needs admin rights or a restart. Apply one setting at a time or the whole profile; **Revert** puts back the exact value saved before the change.
 
-Lists every entry registered with the Service Control Manager: Win32 services, per-user service templates and instances, and kernel/file-system driver services such as **Ndu**.
+| Setting | Game profile | Stored in | Admin | Restart |
+|---|---|---|---|---|
+| Power plan | High performance (an Ultimate Performance plan also counts) | Power plans (powrprof API), matched by the plan's personality | No | No |
+| Game Mode | On | `HKCU\Software\Microsoft\GameBar\AutoGameModeEnabled` | No | No |
+| Background recording (Game Bar "Record what happened") | Off | `HKCU\Software\Microsoft\Windows\CurrentVersion\GameDVR\HistoricalCaptureEnabled` | No | No |
+| Hardware-accelerated GPU scheduling | On | `HKLM\SYSTEM\CurrentControlSet\Control\GraphicsDrivers\HwSchMode` | Yes | Yes |
+| Enhance pointer precision | Off | `SystemParametersInfo` (SPI_GETMOUSE / SPI_SETMOUSE) | No | No |
+| Network Data Usage monitor (Ndu) | Disabled | Service Control Manager | Yes | Yes |
+
+Settings that don't exist on a PC (for example, no high-performance plan on Modern Standby laptops) are shown as **Not available** and can't be applied. If Windows doesn't keep a new value, WinControl puts the original back and says so.
+
+Live readings come from `GetSystemTimes` (CPU), `GlobalMemoryStatusEx` (memory), `GetPerformanceInfo` (commit and non-paged pool) and the `GPU Engine` performance counters (busiest engine, as in Task Manager).
+
+## Services & Driver Services
+
+Lists every entry registered with the Service Control Manager: Win32 services, per-user service templates and instances, and kernel/file-system driver services such as Ndu.
 
 | Operation | Status | Admin | Notes |
 |---|---|---|---|
-| Inventory | Implemented | No | Read-only. |
-| Start / Stop / Restart | Planned | Yes | |
-| Change start type | Planned | Yes | Will back up the original value first. Boot/System drivers and protected services will be refused. |
-| Restore from backup | Planned | Yes | |
+| Inventory | Implemented | No | |
+| Start / Stop / Restart | Implemented | Yes | Running services that depend on it are listed in the preview and stopped first. Lasts until the next restart. Drivers are not started or stopped at runtime. |
+| Change start type | Implemented | Yes | Automatic, Automatic (Delayed Start), Manual or Disabled. The original value is backed up first and checked afterwards. Drivers apply it after a restart. |
+| Restore start type | Implemented | Yes | From the details pane or the Backups page. |
 | Delete service | Not supported | – | Deliberately not offered. |
+
+WinControl refuses to change Boot/System start drivers and per-user service templates, and won't stop or disable protected services.
 
 Data sources:
 - `HKLM\SYSTEM\CurrentControlSet\Services`: configuration (type, start, error control, image path, account, dependencies, triggers, protection level, SID type, privileges).
-- The Service Control Manager: runtime status.
+- The Service Control Manager: runtime status, and every change (`ChangeServiceConfig`, `ChangeServiceConfig2`, `ControlService`).
 - WMI `Win32_Service`: process IDs.
 - `SHLoadIndirectString`: localized names and descriptions. INF-style strings fall back to their embedded default text. Strings that can't be resolved are shown raw, never invented.
 
@@ -41,30 +49,34 @@ Protection is based on evidence: `LaunchProtected` (protected/antimalware servic
 
 Compatibility: Windows 10 1507+ and Windows 11, x64.
 
-## Download
+## Download and install
 
-Get `WinControl.exe` from [Releases](https://github.com/preklis/WinControl/releases). It's a single self-contained file: no installer, and no .NET needed. Double-click it to run. It runs as a normal user, and inspection needs no administrator rights.
+Get `WinControl-<version>-x64.msi` from [Releases](https://github.com/preklis/WinControl/releases) and run it. It installs to `Program Files\WinControl`, adds a Start menu shortcut and an entry in **Settings → Apps** for uninstalling, and upgrades older versions in place. No .NET installation is needed.
 
-The exe isn't code-signed yet, so Windows SmartScreen may warn you the first time. Choose **More info → Run anyway**. Each release lists the SHA-256 checksum so you can verify the file.
+The installer isn't code-signed yet, so Windows SmartScreen may warn you the first time. Choose **More info → Run anyway**. Each release lists the SHA-256 checksum so you can verify the file.
 
-To build the exe yourself:
+Uninstalling removes the program but keeps your data in `%LOCALAPPDATA%\WinControl` (history, backups, logs), so saved values can still be restored after a reinstall.
+
+To build the installer yourself:
 
 ```powershell
-dotnet publish WinControl.App -p:PublishProfile=win-x64-singlefile   # → publish\win-x64\WinControl.exe
+.\installer\build.ps1   # → publish\installer\WinControl-<version>-x64.msi
 ```
+
+It publishes the app self-contained to `publish\app`, then builds the MSI with WiX Toolset 5, which is restored from NuGet.
 
 ## Requirements
 
-- Windows 10 or 11, x64
-- .NET 10 SDK to build. The app runs **unelevated** by default, and inspection never needs administrator rights.
+- Windows 10 (1809+) or 11, x64
+- .NET 10 SDK to build
 
 ## Build, run and test
 
 ```powershell
 dotnet build WinControl.slnx
-dotnet run --project WinControl.App
+dotnet run --project WinControl.App   # prompts for administrator rights
 
-# all tests (unit + read-only integration tests against this machine)
+# all tests (unit + integration tests that read this machine and never change it)
 dotnet test
 # only integration tests
 dotnet test --filter Category=Integration
@@ -79,7 +91,7 @@ WinControl.Core            models, contracts, discovery engine, catalog/search, 
 WinControl.Infrastructure  SQLite, WMI/CIM, registry, Win32 API, PowerShell runner, backup/history helper
 WinControl.Modules         one folder per module; modules are registered automatically by reflection
 WinControl.App             WPF (MVVM, CommunityToolkit.Mvvm, Microsoft.Extensions.Hosting, Serilog)
-WinControl.Tests           xUnit unit tests + live read-only integration tests
+WinControl.Tests           xUnit unit tests + live integration tests (read and preview only)
 ```
 
 Every module implements `IManagementModule`:
@@ -98,7 +110,8 @@ Component states are independent flags: `Discovered`, `Available`, `Installed`, 
 
 ## Safety principles
 
-- Read-only mode is on at every start.
+- Every change goes through one path: preview → confirm → back up → apply → verify (roll back if Windows did not keep it) → record → revert.
+- Inspect-only mode (Settings) blocks all changes when you just want to look.
 - Nothing is changed without a preview, confirmation and a backup of the original configuration.
 - Security, boot, storage and recovery components are never disabled automatically.
 - A component's name alone is never taken as proof that it is safe to disable.
@@ -106,7 +119,7 @@ Component states are independent flags: `Discovered`, `Available`, `Installed`, 
 
 ## Roadmap
 
-Drivers, Devices, Optional Features, Capabilities, Installed Applications, AppX, Scheduled Tasks, Registry, Startup, Network, Firewall, Privacy, Security, Certificates, Windows Update, Power, CPU, GPU, Memory, Storage, Boot, Windows UI, Processes, Policies, Maintenance, Recovery, Bluetooth/USB, Audio, Printing, Virtualization, Accessibility, File System, Environment Variables, Shell Extensions, Developer Features.
+Drivers, Devices, Startup apps, Optional Features, Capabilities, Installed Applications, AppX, Scheduled Tasks, Registry, Network, Firewall, Privacy, Security, Certificates, Windows Update, Power, CPU, GPU, Memory, Storage, Boot, Windows UI, Processes, Policies, Maintenance, Recovery, Bluetooth/USB, Audio, Printing, Virtualization, Accessibility, File System, Environment Variables, Shell Extensions, Developer Features.
 
 ## License
 
