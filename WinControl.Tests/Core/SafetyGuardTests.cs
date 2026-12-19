@@ -17,10 +17,16 @@ public class SafetyGuardTests
     };
 
     [Fact]
-    public void Read_only_mode_blocks_everything_by_default()
+    public void Inspect_only_mode_blocks_everything()
     {
-        var guard = new SafetyGuard(new AppSettings(), new Elevation(true));
-        Assert.Contains("Read-only", guard.Check(Component(false), Disable, reducesFunctionality: true));
+        var guard = new SafetyGuard(new AppSettings { ReadOnlyMode = true }, new Elevation(true));
+        Assert.Contains("Inspect-only", guard.Check(Component(false), Disable, reducesFunctionality: true));
+    }
+
+    [Fact]
+    public void Changes_are_allowed_by_default()
+    {
+        Assert.False(new AppSettings().ReadOnlyMode);
     }
 
     [Fact]

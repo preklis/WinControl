@@ -7,6 +7,7 @@
     <RootNamespace>WinControl.App</RootNamespace>
     <AssemblyName>WinControl</AssemblyName>
     <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\WinControl.ico</ApplicationIcon>
     <!-- WPF Fluent theme (Application.ThemeMode) is marked experimental in .NET 10. -->
     <NoWarn>$(NoWarn);WPF0001</NoWarn>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
@@ -14,6 +15,13 @@
 
   <ItemGroup>
     <Using Include="System.IO" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\Fonts\*.ttf" />
+    <Resource Include="Assets\logo.png" />
+    <Resource Include="Assets\WinControl.ico" />
+    <None Include="Assets\Fonts\OFL.txt" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
   <ItemGroup>

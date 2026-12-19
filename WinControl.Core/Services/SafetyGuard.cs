@@ -14,7 +14,7 @@ public sealed class SafetyGuard(IAppSettings settings, IElevationService elevati
         if (operation.IsReadOnly)
             return null;
         if (settings.ReadOnlyMode)
-            return "Read-only mode is on. Turn it off in Settings to allow modifications.";
+            return "Inspect-only mode is on. Turn it off in Settings to allow changes.";
         if (operation.Status != ImplementationStatus.Implemented)
             return $"The operation '{operation.Name}' is not implemented ({operation.Status}).";
         if (operation.RequiresElevation && !elevation.IsElevated)
@@ -30,10 +30,10 @@ public sealed class SafetyGuard(IAppSettings settings, IElevationService elevati
         component.Dependencies.Any(d => d.Direction == DependencyDirection.RequiredBy);
 }
 
-/// <summary>In-memory settings; read-only mode is on by default.</summary>
+/// <summary>In-memory settings. Inspect-only mode is off by default; users can turn it on to block all changes.</summary>
 public sealed class AppSettings : IAppSettings
 {
-    private bool _readOnly = true;
+    private bool _readOnly;
 
     public bool ReadOnlyMode
     {

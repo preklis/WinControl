@@ -1,17 +1,21 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <SolidColorBrush x:Key="SidebarBrush" Color="#FFEDEEF2" />
-    <SolidColorBrush x:Key="PageBrush" Color="#FFF7F8FA" />
+    <!-- Darker amber in light mode so text and fills keep at least 4.5:1 contrast on white. -->
+    <Color x:Key="SignalColor">#FFB45309</Color>
+    <SolidColorBrush x:Key="SidebarBrush" Color="#FFEEEFF1" />
+    <SolidColorBrush x:Key="PageBrush" Color="#FFF7F7F8" />
     <SolidColorBrush x:Key="CardBrush" Color="#FFFFFFFF" />
-    <SolidColorBrush x:Key="CardHoverBrush" Color="#FFF1F3F7" />
-    <SolidColorBrush x:Key="CardBorderBrush" Color="#FFDDDFE5" />
-    <SolidColorBrush x:Key="TextBrush" Color="#FF1A1A1E" />
-    <SolidColorBrush x:Key="SubtleTextBrush" Color="#FF5F6170" />
-    <SolidColorBrush x:Key="AccentBrush" Color="#FF0F6CBD" />
-    <SolidColorBrush x:Key="AccentSoftBrush" Color="#220F6CBD" />
+    <SolidColorBrush x:Key="CardHoverBrush" Color="#FFF2F3F5" />
+    <SolidColorBrush x:Key="CardBorderBrush" Color="#FFE1E3E7" />
+    <SolidColorBrush x:Key="RowLineBrush" Color="#FFEBECEF" />
+    <SolidColorBrush x:Key="TextBrush" Color="#FF17181B" />
+    <SolidColorBrush x:Key="SubtleTextBrush" Color="#FF5D616B" />
+    <SolidColorBrush x:Key="AccentBrush" Color="#FFD97706" />
+    <SolidColorBrush x:Key="AccentTextBrush" Color="#FFB45309" />
+    <SolidColorBrush x:Key="AccentSoftBrush" Color="#24D97706" />
+    <SolidColorBrush x:Key="GoodBrush" Color="#FF1A7F37" />
     <SolidColorBrush x:Key="WarnSoftBrush" Color="#33E3A21A" />
     <SolidColorBrush x:Key="DangerSoftBrush" Color="#22D13438" />
-    <!-- Selected rows in grids/lists that do not have keyboard focus. -->
-    <SolidColorBrush x:Key="{x:Static SystemColors.InactiveSelectionHighlightBrushKey}" Color="#FFCCE0F5" />
-    <SolidColorBrush x:Key="{x:Static SystemColors.InactiveSelectionHighlightTextBrushKey}" Color="#FF1A1A1E" />
+    <SolidColorBrush x:Key="{x:Static SystemColors.InactiveSelectionHighlightBrushKey}" Color="#FFFBE3C8" />
+    <SolidColorBrush x:Key="{x:Static SystemColors.InactiveSelectionHighlightTextBrushKey}" Color="#FF17181B" />
 </ResourceDictionary>

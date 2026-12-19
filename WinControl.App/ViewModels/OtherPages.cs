@@ -175,23 +175,12 @@ public sealed partial class SettingsViewModel : PageViewModel
 
     partial void OnSelectedThemeChanged(AppTheme value) => _theme.Apply(value);
 
+    /// <summary>Optional inspect-only mode: blocks every change until turned off again.</summary>
     public bool ReadOnlyMode
     {
         get => _settings.ReadOnlyMode;
         set
         {
-            if (!value && _settings.ReadOnlyMode)
-            {
-                var answer = MessageBox.Show(
-                    "Turning off read-only mode allows WinControl to modify your system. Every change still shows a preview, " +
-                    "requires confirmation, and backs up the original configuration first.\n\nTurn off read-only mode?",
-                    "Allow modifications", MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No);
-                if (answer != MessageBoxResult.Yes)
-                {
-                    OnPropertyChanged();
-                    return;
-                }
-            }
             _settings.ReadOnlyMode = value;
             OnPropertyChanged();
         }

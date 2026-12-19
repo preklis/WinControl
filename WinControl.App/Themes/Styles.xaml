@@ -2,6 +2,9 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <FontFamily x:Key="IconFont">Segoe Fluent Icons, Segoe MDL2 Assets</FontFamily>
+    <!-- Figtree (SIL OFL 1.1, see Assets/Fonts/OFL.txt), falling back to Segoe UI. -->
+    <FontFamily x:Key="AppFont">pack://application:,,,/WinControl;component/Assets/Fonts/#Figtree, Segoe UI</FontFamily>
+    <FontFamily x:Key="ContentControlThemeFontFamily">pack://application:,,,/WinControl;component/Assets/Fonts/#Figtree, Segoe UI</FontFamily>
 
     <Style x:Key="Icon" TargetType="TextBlock">
         <Setter Property="FontFamily" Value="{StaticResource IconFont}" />

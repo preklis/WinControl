@@ -64,10 +64,36 @@ public sealed partial class ThemeService(UserPreferences preferences)
         if (palette is null) dictionaries.Add(replacement);
         else dictionaries[dictionaries.IndexOf(palette)] = replacement;
 
+        ApplyAccent(app, IsDark);
+
         foreach (Window w in app.Windows)
             ApplyTitleBar(w);
 
         Changed?.Invoke(this, EventArgs.Empty);
+    }
+
+    /// <summary>
+    /// Replaces the Windows accent colour in the Fluent theme with the app's amber ramp, so buttons,
+    /// selection, toggles and focus match the logo. Top-level resources override the merged Fluent dictionary.
+    /// </summary>
+    private static void ApplyAccent(Application app, bool dark)
+    {
+        static System.Windows.Media.Color C(uint argb) => System.Windows.Media.Color.FromArgb(
+            (byte)(argb >> 24), (byte)(argb >> 16), (byte)(argb >> 8), (byte)argb);
+
+        // Base, Light1-3, Dark1-3. In dark mode Fluent fills with Light2 and puts dark text on it;
+        // in light mode it fills with Dark1 and puts white text on it.
+        var ramp = dark
+            ? new[] { 0xFFF08A24u, 0xFFF5A04Au, 0xFFF7B26Bu, 0xFFF9C58Fu, 0xFFC96F12u, 0xFFA3580Cu, 0xFF7D4308u }
+            : new[] { 0xFFD97706u, 0xFFE8913Au, 0xFFF0A95Eu, 0xFFF6C38Eu, 0xFFB45309u, 0xFF92400Eu, 0xFF78350Fu };
+        string[] keys =
+        [
+            "SystemAccentColor", "SystemAccentColorLight1", "SystemAccentColorLight2", "SystemAccentColorLight3",
+            "SystemAccentColorDark1", "SystemAccentColorDark2", "SystemAccentColorDark3",
+        ];
+        for (var i = 0; i < keys.Length; i++)
+            app.Resources[keys[i]] = C(ramp[i]);
+        app.Resources["SystemAccentColorSecondary"] = C(ramp[dark ? 2 : 4]);
     }
 
     /// <summary>Makes the native title bar match the theme (Windows 10 20H1+ and Windows 11).</summary>

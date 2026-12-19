@@ -20,17 +20,14 @@
                     <DockPanel>
                         <CheckBox DockPanel.Dock="Right" IsChecked="{Binding ReadOnlyMode}" VerticalAlignment="Center" />
                         <StackPanel>
-                            <TextBlock Text="Read-only mode" FontWeight="SemiBold" />
+                            <TextBlock Text="Inspect-only mode" FontWeight="SemiBold" />
                             <TextBlock Style="{StaticResource Subtle}"
-                                       Text="When on, every modification is refused. Always on at startup." />
+                                       Text="Blocks every change while you look around. Off when WinControl starts." />
                         </StackPanel>
                     </DockPanel>
-                    <TextBlock Style="{StaticResource Subtle}" Margin="0,8,0,0"
-                               Visibility="{Binding AnyModuleSupportsChanges, Converter={StaticResource InverseBoolToVisibility}}"
-                               Text="No module implements modification operations yet, so this setting currently has no effect." />
                     <TextBlock Style="{StaticResource Subtle}" Margin="0,4,0,0"
                                Visibility="{Binding IsElevated, Converter={StaticResource InverseBoolToVisibility}}"
-                               Text="WinControl is not running as administrator. Inspection works fully; most modifications will require elevation." />
+                               Text="WinControl is not running as administrator, so changes that need admin rights are unavailable." />
                 </StackPanel>
             </Border>
 

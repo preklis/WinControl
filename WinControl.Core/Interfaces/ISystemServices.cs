@@ -15,7 +15,7 @@ public interface IElevationService
 /// <summary>Application-wide settings that affect safety behaviour.</summary>
 public interface IAppSettings
 {
-    /// <summary>When true (the default), every modification is refused regardless of module support.</summary>
+    /// <summary>When true, every modification is refused ("inspect-only"). Off by default.</summary>
     bool ReadOnlyMode { get; set; }
 
     event EventHandler? Changed;

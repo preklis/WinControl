@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <title>WinControl</title>
+  <!-- Rev gauge: a 270 degree dial filled to the needle. Geometry mirrors assets/build-logo.ps1. -->
+  <rect width="256" height="256" rx="56" fill="#16181C" />
+  <!-- Unfilled remainder of the dial (330 to 405 degrees). -->
+  <path d="M 199.01 99 A 82 82 0 0 1 185.98 197.98" fill="none" stroke="#343841" stroke-width="20" stroke-linecap="round" />
+  <!-- Filled range (135 to 330 degrees). -->
+  <path d="M 70.02 197.98 A 82 82 0 1 1 199.01 99" fill="none" stroke="#F08A24" stroke-width="20" stroke-linecap="round" />
+  <!-- Needle and hub. -->
+  <line x1="128" y1="140" x2="179.96" y2="110" stroke="#ECEDEF" stroke-width="14" stroke-linecap="round" />
+  <circle cx="128" cy="140" r="15" fill="#ECEDEF" />
+</svg>
