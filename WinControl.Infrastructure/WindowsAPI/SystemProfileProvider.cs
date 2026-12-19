@@ -94,8 +94,7 @@ public sealed class SystemProfileProvider(IElevationService elevation, ILogger<S
 
         Try("firmware type", () =>
         {
-            var fw = RegistryReader.GetInt(@"SYSTEM\CurrentControlSet\Control", "PEFirmwareType");
-            p = p with { FirmwareType = fw switch { 1 => "BIOS (Legacy)", 2 => "UEFI", _ => "Unknown" } };
+            p = p with { FirmwareType = Firmware.Detect() };
         });
 
         Try("Secure Boot state", () =>

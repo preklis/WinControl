@@ -16,5 +16,8 @@
     <PackageReference Include="System.Management" Version="10.0.16" />
     <PackageReference Include="System.ServiceProcess.ServiceController" Version="10.0.16" />
   </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="WinControl.Tests" />
+  </ItemGroup>
 
 </Project>

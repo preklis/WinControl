@@ -9,5 +9,8 @@
     <ProjectReference Include="..\WinControl.Core\WinControl.Core.csproj" />
     <ProjectReference Include="..\WinControl.Infrastructure\WinControl.Infrastructure.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="WinControl.Tests" />
+  </ItemGroup>
 
 </Project>
