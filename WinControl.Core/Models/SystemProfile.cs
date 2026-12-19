@@ -31,7 +31,6 @@ public sealed record SystemProfile
     public string BiosVersion { get; init; } = string.Empty;
     public string FirmwareType { get; init; } = string.Empty;
     public bool? SecureBootEnabled { get; init; }
-    public bool? IsVirtualMachine { get; init; }
 
     public bool IsElevated { get; init; }
     public string UserName { get; init; } = string.Empty;
