@@ -1,0 +1,17 @@
+<Project>
+  <PropertyGroup>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <!-- Target is Windows 10/11 x64 only. -->
+    <PlatformTarget>x64</PlatformTarget>
+    <SupportedOSPlatformVersion Condition="$(TargetFramework.EndsWith('-windows'))">10.0.17763.0</SupportedOSPlatformVersion>
+    <!-- The repository uses SHA-256 object format, which SourceLink does not understand yet. -->
+    <EnableSourceLink>false</EnableSourceLink>
+    <EnableSourceControlManagerQueries>false</EnableSourceControlManagerQueries>
+    <Company>WinControl</Company>
+    <Product>WinControl</Product>
+    <Version>0.1.0</Version>
+  </PropertyGroup>
+</Project>

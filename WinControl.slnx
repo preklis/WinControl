@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="WinControl.App/WinControl.App.csproj" />
+  <Project Path="WinControl.Core/WinControl.Core.csproj" />
+  <Project Path="WinControl.Infrastructure/WinControl.Infrastructure.csproj" />
+  <Project Path="WinControl.Modules/WinControl.Modules.csproj" />
+  <Project Path="WinControl.Tests/WinControl.Tests.csproj" />
+</Solution>
