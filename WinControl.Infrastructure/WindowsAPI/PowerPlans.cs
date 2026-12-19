@@ -59,6 +59,21 @@ public static partial class PowerPlans
         return plans;
     }
 
+    private static readonly Guid NoSubgroup = new("fea3413e-7e05-4911-9a71-700331f1c294");
+    private static readonly Guid SchemePersonality = new("245d8541-3943-4422-b025-13a784f679b7");
+
+    [LibraryImport("powrprof.dll")]
+    private static partial uint PowerReadACValueIndex(nint rootPowerKey, in Guid schemeGuid, in Guid subGroupOfPowerSettingsGuid, in Guid powerSettingGuid, out uint acValueIndex);
+
+    /// <summary>
+    /// The plan's base personality (0 = Power saver, 1 = High performance, 2 = Balanced). Copies made with
+    /// powercfg -duplicatescheme (e.g. most "Ultimate Performance" entries) keep their source's personality.
+    /// </summary>
+    public static uint? ReadPersonality(Guid scheme) =>
+        PowerReadACValueIndex(0, scheme, NoSubgroup, SchemePersonality, out var v) == 0 ? v : null;
+
+    public const uint PersonalityHighPerformance = 1;
+
     public static string ReadName(Guid scheme)
     {
         uint size = 0;

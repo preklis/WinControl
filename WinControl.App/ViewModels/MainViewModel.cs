@@ -21,8 +21,11 @@ public sealed partial class MainViewModel : ObservableObject
         IsElevated = elevation.IsElevated;
 
         Items.Add(new NavItem("dashboard", "Dashboard", "\uE80F", "Overview", services.GetRequiredService<DashboardViewModel>));
+        if (engine.GetModule(Modules.Gaming.GamingModule.ModuleId) is { } gaming)
+            Items.Add(new NavItem("module:" + gaming.Descriptor.Id, gaming.Descriptor.Name, gaming.Descriptor.Icon, "Overview",
+                services.GetRequiredService<GamingViewModel>));
         Items.Add(new NavItem("search", "Search", "\uE721", "Overview", services.GetRequiredService<SearchViewModel>));
-        foreach (var m in engine.Modules)
+        foreach (var m in engine.Modules.Where(m => m.Descriptor.Id != Modules.Gaming.GamingModule.ModuleId))
         {
             var module = m;
             Items.Add(new NavItem("module:" + m.Descriptor.Id, m.Descriptor.Name, m.Descriptor.Icon, "Modules",
@@ -97,7 +100,7 @@ public sealed partial class MainViewModel : ObservableObject
         if (item is not null)
             item.Badge = state.Status switch
             {
-                ScanStatus.Scanning => "â€¦",
+                ScanStatus.Scanning => "…",
                 ScanStatus.Failed => "error",
                 ScanStatus.NotScanned => null,
                 _ => state.ComponentCount.ToString("N0"),
@@ -106,7 +109,7 @@ public sealed partial class MainViewModel : ObservableObject
         var states = _engine.States;
         var scanning = states.Count(s => s.Status == ScanStatus.Scanning);
         StatusLine = scanning > 0
-            ? $"Scanning {scanning} module(s)â€¦"
+            ? $"Scanning {scanning} module(s)…"
             : $"{states.Sum(s => s.ComponentCount):N0} components discovered";
     }
 }

@@ -105,11 +105,17 @@ public partial class App : Application
             s.AddSingleton(provider);
         foreach (var module in ModuleCatalog.ModuleTypes)
             s.AddSingleton(typeof(IManagementModule), module);
+        foreach (var support in ModuleCatalog.SupportTypes)
+            s.AddSingleton(support);
+        s.AddSingleton<IPerformanceMonitor, PerformanceMonitor>();
 
         // UI
         s.AddSingleton(UserPreferences.Load());
         s.AddSingleton<ThemeService>();
         s.AddSingleton<Navigator>();
+        s.AddSingleton<ChangeRunner>();
+        s.AddSingleton<TelemetryViewModel>();
+        s.AddSingleton<GamingViewModel>();
         s.AddSingleton<MainViewModel>();
         s.AddSingleton<DashboardViewModel>();
         s.AddSingleton<SearchViewModel>();

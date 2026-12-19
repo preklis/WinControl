@@ -41,7 +41,7 @@
                                 <TextBlock Text="{Binding Compatibility}" Style="{StaticResource Subtle}" FontSize="12" Margin="0,0,0,6" />
                                 <ItemsControl ItemsSource="{Binding DataSources}">
                                     <ItemsControl.ItemTemplate>
-                                        <DataTemplate><TextBlock Text="{Binding StringFormat='â€¢  {0}'}" Style="{StaticResource Subtle}" /></DataTemplate>
+                                        <DataTemplate><TextBlock Text="{Binding StringFormat='•  {0}'}" Style="{StaticResource Subtle}" /></DataTemplate>
                                     </ItemsControl.ItemTemplate>
                                 </ItemsControl>
                             </StackPanel>

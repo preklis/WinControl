@@ -14,6 +14,22 @@
     <SolidColorBrush x:Key="AccentBrush" Color="#FFF08A24" />
     <SolidColorBrush x:Key="AccentTextBrush" Color="#FFF5A04A" />
     <SolidColorBrush x:Key="AccentSoftBrush" Color="#2EF08A24" />
+    <!-- Fluent accent buttons read these brushes directly, not the accent colours -->
+    <SolidColorBrush x:Key="AccentButtonBackground" Color="#FFF08A24" />
+    <SolidColorBrush x:Key="AccentButtonBackgroundPointerOver" Color="#FFF5A04A" />
+    <SolidColorBrush x:Key="AccentButtonBackgroundPressed" Color="#FFD9771A" />
+    <SolidColorBrush x:Key="AccentButtonBackgroundDisabled" Color="#FF2A2D33" />
+    <SolidColorBrush x:Key="AccentButtonBorderBrush" Color="#FFF08A24" />
+    <SolidColorBrush x:Key="AccentButtonBorderBrushPointerOver" Color="#FFF5A04A" />
+    <SolidColorBrush x:Key="AccentButtonBorderBrushPressed" Color="#FFD9771A" />
+    <SolidColorBrush x:Key="AccentButtonBorderBrushDisabled" Color="#FF2A2D33" />
+    <SolidColorBrush x:Key="AccentButtonForeground" Color="#FF16181C" />
+    <SolidColorBrush x:Key="AccentButtonForegroundPointerOver" Color="#FF16181C" />
+    <SolidColorBrush x:Key="AccentButtonForegroundPressed" Color="#FF16181C" />
+    <SolidColorBrush x:Key="AccentButtonForegroundDisabled" Color="#FF6B7079" />
+    <SolidColorBrush x:Key="ButtonForegroundDisabled" Color="#FF5C616A" />
+    <SolidColorBrush x:Key="ButtonBackgroundDisabled" Color="#FF1E2025" />
+    <SolidColorBrush x:Key="ButtonBorderBrushDisabled" Color="#FF2A2D33" />
     <SolidColorBrush x:Key="GoodBrush" Color="#FF3FB950" />
     <SolidColorBrush x:Key="WarnSoftBrush" Color="#2ED29922" />
     <SolidColorBrush x:Key="DangerSoftBrush" Color="#33E5484D" />

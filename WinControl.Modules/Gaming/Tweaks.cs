@@ -12,27 +12,30 @@ public sealed class PowerPlanTweak : PerformanceTweak
     public override string Description => "The Windows power plan decides how quickly the processor scales its clock speed up and down.";
     public override string Effect => "Keeps the processor ready at higher clock speeds instead of scaling down between bursts of load, which can smooth out frame-time spikes.";
     public override string TradeOff => "More power draw and heat. On laptops, shorter battery life.";
-    public override string Target => "High performance";
+    public override string Target => "High (or Ultimate) performance";
     public override bool RequiresElevation => false;
     public override bool RequiresRestart => false;
     public override string Compatibility => "Windows 10 and 11. Not offered on PCs that only expose Balanced (Modern Standby).";
     public override string Source => "Power plans (powrprof API)";
 
+    /// <summary>A plan counts as high performance by its personality, so copies such as Ultimate Performance qualify too.</summary>
+    private static bool IsHighPerformance(Guid id) => PowerPlans.ReadPersonality(id) == PowerPlans.PersonalityHighPerformance;
+
     private static Guid? TargetPlan(IReadOnlyList<PowerPlan> plans) =>
         plans.FirstOrDefault(p => p.Id == PowerPlans.HighPerformance)?.Id
-        ?? plans.FirstOrDefault(p => p.Id == PowerPlans.UltimatePerformance)?.Id;
+        ?? plans.FirstOrDefault(p => IsHighPerformance(p.Id))?.Id;
 
     public override TweakReading Read()
     {
         var plans = PowerPlans.List();
-        var active = plans.FirstOrDefault(p => p.IsActive);
-        var current = active?.Name ?? PowerPlans.ReadName(PowerPlans.GetActive());
+        var activeId = PowerPlans.GetActive();
+        var current = plans.FirstOrDefault(p => p.Id == activeId)?.Name ?? PowerPlans.ReadName(activeId);
+        var snapshot = new Dictionary<string, string?> { ["scheme"] = activeId.ToString() };
+        if (IsHighPerformance(activeId))
+            return new(current, true, true, null, snapshot);
         if (TargetPlan(plans) is null)
-            return new(current, false, false, "This PC does not offer a High performance or Ultimate Performance plan.",
-                new Dictionary<string, string?> { ["scheme"] = active?.Id.ToString() });
-
-        var atTarget = active is not null && (active.Id == PowerPlans.HighPerformance || active.Id == PowerPlans.UltimatePerformance);
-        return new(current, atTarget, true, null, new Dictionary<string, string?> { ["scheme"] = active?.Id.ToString() });
+            return new(current, false, false, "This PC does not offer a high-performance power plan.", snapshot);
+        return new(current, false, true, null, snapshot);
     }
 
     public override void ApplyTarget() =>

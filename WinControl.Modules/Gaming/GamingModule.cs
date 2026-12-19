@@ -152,7 +152,9 @@ public sealed class GamingManagementProvider(
             else
             {
                 args[BackupIdArgument] = backup.Id.ToString(CultureInfo.InvariantCulture);
-                changes.Add(new PlannedChange(tweak.Name, tweak.Source, reading.Current, $"value saved {backup.CreatedAt.ToLocalTime():g}"));
+                var prefix = tweak.Name + ": ";
+                var saved = backup.Description.StartsWith(prefix, StringComparison.Ordinal) ? backup.Description[prefix.Length..] : "the saved value";
+                changes.Add(new PlannedChange(tweak.Name, tweak.Source, reading.Current, $"{saved} (saved {backup.CreatedAt.ToLocalTime():g})"));
             }
         }
         else

@@ -9,6 +9,16 @@ public partial class DashboardView : UserControl
     public DashboardView() => InitializeComponent();
 }
 
+public partial class GamingView : UserControl
+{
+    public GamingView() => InitializeComponent();
+}
+
+public partial class TelemetryStrip : UserControl
+{
+    public TelemetryStrip() => InitializeComponent();
+}
+
 public partial class ModuleView : UserControl
 {
     public ModuleView() => InitializeComponent();

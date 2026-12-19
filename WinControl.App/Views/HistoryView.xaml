@@ -10,7 +10,7 @@
         <Grid>
             <Border Style="{StaticResource Card}" VerticalAlignment="Top" Visibility="{Binding Records.Count, Converter={StaticResource NullToVisible}}">
                 <TextBlock Style="{StaticResource Subtle}"
-                           Text="No changes have been made. WinControl has only performed read-only discovery so far." />
+                           Text="No changes have been made yet. Every change you apply, revert or restore is listed here." />
             </Border>
             <DataGrid ItemsSource="{Binding Records}" AutoGenerateColumns="False" IsReadOnly="True" HeadersVisibility="Column" GridLinesVisibility="None"
                       Visibility="{Binding Records.Count, Converter={StaticResource NullToCollapsed}}">

@@ -8,6 +8,7 @@
         FontFamily="{StaticResource AppFont}" Icon="/WinControl;component/Assets/WinControl.ico">
     <Window.Resources>
         <DataTemplate DataType="{x:Type vm:DashboardViewModel}"><v:DashboardView /></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:GamingViewModel}"><v:GamingView /></DataTemplate>
         <DataTemplate DataType="{x:Type vm:ModuleViewModel}"><v:ModuleView /></DataTemplate>
         <DataTemplate DataType="{x:Type vm:SearchViewModel}"><v:SearchView /></DataTemplate>
         <DataTemplate DataType="{x:Type vm:HistoryViewModel}"><v:HistoryView /></DataTemplate>

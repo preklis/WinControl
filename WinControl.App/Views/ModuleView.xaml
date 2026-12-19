@@ -29,9 +29,14 @@
         <Border DockPanel.Dock="Top" Style="{StaticResource Notice}" Margin="0,0,0,12"
                 Visibility="{Binding IsReadOnlyModule, Converter={StaticResource BoolToVisibility}}">
             <TextBlock TextWrapping="Wrap">
-                <Run FontWeight="SemiBold">Read-only module.</Run>
-                Discovery is implemented; modification operations are planned and not available yet. See the operation list in the details pane.
+                <Run FontWeight="SemiBold">Inventory only.</Run>
+                This module lists what Windows reports; it has no change operations yet. See the operation list in the details pane.
             </TextBlock>
+        </Border>
+
+        <Border DockPanel.Dock="Top" Background="{DynamicResource AccentSoftBrush}" CornerRadius="6" Padding="12,8" Margin="0,0,0,12"
+                Visibility="{Binding LastResult, Converter={StaticResource NullToCollapsed}}">
+            <TextBlock Text="{Binding LastResult}" TextWrapping="Wrap" />
         </Border>
 
         <!-- Filters -->
@@ -90,6 +95,22 @@
                         <StackPanel Margin="18">
                             <TextBlock Text="{Binding SelectedComponent.Title}" FontSize="18" FontWeight="SemiBold" TextWrapping="Wrap" />
                             <TextBlock Text="{Binding SelectedComponent.Name}" Style="{StaticResource Subtle}" Margin="0,2,0,8" />
+
+                            <!-- Service actions: every one opens a preview first -->
+                            <StackPanel Margin="0,4,0,14" Visibility="{Binding HasServiceActions, Converter={StaticResource BoolToVisibility}}">
+                                <WrapPanel Margin="0,0,0,8">
+                                    <Button Content="Start" Padding="12,4" Margin="0,0,6,6" Command="{Binding StartServiceCommand}" />
+                                    <Button Content="Stop" Padding="12,4" Margin="0,0,6,6" Command="{Binding StopServiceCommand}" />
+                                    <Button Content="Restart" Padding="12,4" Margin="0,0,6,6" Command="{Binding RestartServiceCommand}" />
+                                    <Button Content="Restore start type" Padding="12,4" Margin="0,0,6,6" Command="{Binding RestoreStartTypeCommand}"
+                                            ToolTip="Put back the start type saved before WinControl last changed it" />
+                                </WrapPanel>
+                                <DockPanel>
+                                    <TextBlock Text="Start type" Style="{StaticResource Label}" VerticalAlignment="Center" Margin="0,0,10,0" />
+                                    <Button DockPanel.Dock="Right" Content="Change…" Padding="12,4" Margin="8,0,0,0" Command="{Binding SetStartTypeCommand}" />
+                                    <ComboBox ItemsSource="{Binding StartModes}" SelectedItem="{Binding SelectedStartMode}" DisplayMemberPath="Name" />
+                                </DockPanel>
+                            </StackPanel>
 
                             <ItemsControl ItemsSource="{Binding StateFlags}" Margin="0,0,0,8">
                                 <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate></ItemsControl.ItemsPanel>

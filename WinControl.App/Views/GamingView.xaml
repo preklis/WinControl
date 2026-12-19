@@ -1,0 +1,113 @@
+<UserControl x:Class="WinControl.App.Views.GamingView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:v="clr-namespace:WinControl.App.Views"
+             xmlns:vm="clr-namespace:WinControl.App.ViewModels">
+    <UserControl.Resources>
+        <Style x:Key="ColHead" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource SubtleTextBrush}" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+        </Style>
+    </UserControl.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel>
+            <!-- Title + the one shared action -->
+            <DockPanel Margin="0,0,0,16">
+                <Button DockPanel.Dock="Right" VerticalAlignment="Center" Padding="16,8" Style="{DynamicResource AccentButtonStyle}"
+                        Command="{Binding ApplyAllCommand}" IsEnabled="{Binding HasDiffering}">
+                    <TextBlock>
+                        <Run Text="Apply game profile" /><Run Text="{Binding Differing, Mode=OneWay, StringFormat=' ({0})'}" />
+                    </TextBlock>
+                </Button>
+                <StackPanel>
+                    <TextBlock Text="Gaming" Style="{StaticResource PageTitle}" />
+                    <TextBlock Style="{StaticResource Subtle}"
+                               Text="Settings that affect frame rate and input, next to live load. Each change is backed up first and can be reverted." />
+                </StackPanel>
+            </DockPanel>
+
+            <v:TelemetryStrip DataContext="{Binding Telemetry}" Margin="0,0,-10,16" />
+
+            <!-- State that blocks or follows changes -->
+            <Border Style="{StaticResource Notice}" Margin="0,0,0,12" Visibility="{Binding InspectOnly, Converter={StaticResource BoolToVisibility}}">
+                <TextBlock TextWrapping="Wrap" Text="Inspect-only mode is on, so nothing can be changed. Turn it off in Settings." />
+            </Border>
+            <Border Style="{StaticResource Notice}" Margin="0,0,0,12" Visibility="{Binding IsElevated, Converter={StaticResource InverseBoolToVisibility}}">
+                <TextBlock TextWrapping="Wrap" Text="WinControl is not running as administrator. Settings marked Admin can't be changed until you reopen it." />
+            </Border>
+            <Border Background="{DynamicResource AccentSoftBrush}" CornerRadius="6" Padding="12,8" Margin="0,0,0,12"
+                    Visibility="{Binding LastResult, Converter={StaticResource NullToCollapsed}}">
+                <StackPanel>
+                    <TextBlock Text="{Binding LastResult}" TextWrapping="Wrap" />
+                    <TextBlock Text="Restart Windows to finish the changes marked Restart." FontWeight="SemiBold" Margin="0,4,0,0"
+                               Visibility="{Binding RestartPending, Converter={StaticResource BoolToVisibility}}" />
+                </StackPanel>
+            </Border>
+
+            <!-- The profile table -->
+            <Border Style="{StaticResource Card}" Padding="0">
+                <StackPanel>
+                    <Grid Margin="18,12,18,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="2.6*" />
+                            <ColumnDefinition Width="1.1*" />
+                            <ColumnDefinition Width="1*" />
+                            <ColumnDefinition Width="110" />
+                            <ColumnDefinition Width="176" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Setting" Style="{StaticResource ColHead}" />
+                        <TextBlock Grid.Column="1" Text="Now" Style="{StaticResource ColHead}" />
+                        <TextBlock Grid.Column="2" Text="Game profile" Style="{StaticResource ColHead}" />
+                        <TextBlock Grid.Column="3" Text="Needs" Style="{StaticResource ColHead}" />
+                    </Grid>
+                    <ItemsControl ItemsSource="{Binding Rows}" Focusable="False">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate DataType="{x:Type vm:GamingRowViewModel}">
+                                <Border BorderBrush="{DynamicResource RowLineBrush}" BorderThickness="0,1,0,0" Padding="18,14">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="2.6*" />
+                                            <ColumnDefinition Width="1.1*" />
+                                            <ColumnDefinition Width="1*" />
+                                            <ColumnDefinition Width="110" />
+                                            <ColumnDefinition Width="176" />
+                                        </Grid.ColumnDefinitions>
+
+                                        <StackPanel Margin="0,0,20,0" ToolTip="{Binding Source}">
+                                            <TextBlock Text="{Binding Name}" FontWeight="SemiBold" FontSize="15" TextWrapping="Wrap" />
+                                            <TextBlock Text="{Binding Effect}" Style="{StaticResource Subtle}" Margin="0,3,0,0" />
+                                            <TextBlock Style="{StaticResource Subtle}" FontSize="12" Margin="0,3,0,0">
+                                                <Run Text="Trade-off:" FontWeight="SemiBold" /> <Run Text="{Binding TradeOff, Mode=OneWay}" />
+                                            </TextBlock>
+                                        </StackPanel>
+
+                                        <StackPanel Grid.Column="1" Margin="0,0,12,0">
+                                            <TextBlock Text="{Binding Current}" TextWrapping="Wrap" />
+                                            <TextBlock Text="{Binding StatusText}" Style="{StaticResource Subtle}" FontSize="12" Margin="0,3,0,0" />
+                                        </StackPanel>
+
+                                        <TextBlock Grid.Column="2" Text="{Binding Target}" FontWeight="SemiBold" TextWrapping="Wrap"
+                                                   Foreground="{DynamicResource AccentTextBrush}" Margin="0,0,12,0" />
+
+                                        <TextBlock Grid.Column="3" Text="{Binding Needs}" Style="{StaticResource Subtle}" />
+
+                                        <StackPanel Grid.Column="4" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top">
+                                            <Button Content="Apply" Padding="14,4" Margin="0,0,8,0" Command="{Binding ApplyCommand}"
+                                                    IsEnabled="{Binding CanApply}" Style="{DynamicResource AccentButtonStyle}" />
+                                            <Button Content="Revert" Padding="12,4" Command="{Binding RevertCommand}" IsEnabled="{Binding CanRevert}"
+                                                    ToolTip="Restore the value saved before the last change" />
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+
+            <TextBlock Text="{Binding Scope}" Style="{StaticResource Subtle}" Margin="2,10,0,0" Typography.NumeralAlignment="Tabular" />
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
